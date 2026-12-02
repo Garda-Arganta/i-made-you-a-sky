@@ -198,8 +198,15 @@ document.getElementById('envelope').addEventListener('click', (e) => {
   chime(4);
 });
 document.getElementById('restart').addEventListener('click', () => location.reload());  // reload always starts from the top
+let notified = false;
 letterEl.querySelector('.paper-check input').addEventListener('change', (e) => {
-  if (e.target.checked) document.getElementById('envelope').classList.add('opened');  // stays open even if she unticks
+  if (!e.target.checked) return;
+  document.getElementById('envelope').classList.add('opened');  // stays open even if she unticks
+  const topic = window.CONTENT.extras?.notifyTopic;
+  if (topic && !notified) {  // once per visit, so ticking on and off doesn't spam your phone
+    notified = true;
+    fetch(`https://ntfy.sh/${topic}`, { method: 'POST', body: `${window.CONTENT.name || 'She'} ticked "I've read it" 💌`, keepalive: true }).catch(() => {});
+  }
 });
 letterEl.querySelector('.paper-back').addEventListener('click', () => letterEl.close());
 letterEl.addEventListener('click', (e) => { if (e.target === letterEl) letterEl.close(); });  // tap outside the paper

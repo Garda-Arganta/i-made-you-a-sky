@@ -58,7 +58,8 @@ window.CONTENT = {
   s8: { text: "", message: "Here's a flower for you, Salma. I hope you love it.\n\nThank you for ever existing in this world." },   // Scene 8, the Rosette. message: your last words at the very end, above "Send a star back"
 
   // continueRule: "free" (scroll on any time), "all" (open all 8 first), or a number like 3
-  extras: { show22Stars: true, whatsappNumber: "6281294826907", whatsappMessage: "", continueRule: "free", passcode: "021204" },
+  extras: { show22Stars: true, whatsappNumber: "6281294826907", whatsappMessage: "", continueRule: "free", passcode: "021204",
+    notifyTopic: "sky-f2bd2aa4e50c" },  // ntfy.sh channel: you get a phone notification when she ticks "I've read it". Empty = off
 
   // The guide in the bottom-right corner: what she can do at each moment. Change freely.
   guide: {
