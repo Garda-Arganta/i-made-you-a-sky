@@ -253,9 +253,9 @@ async function buildWorld() {
 
 // ── Quality levels: if frames run slow, step down (never back up, so it doesn't flicker) ──
 const QUALITY = {
-  pixelRatio: [2, 1.5, 1, 0.75],   // capped by the screen's own
-  particles: [1, 0.6, 0.45, 0.3],  // share of Milky Way and galaxy-core particles drawn
-  bloom: [true, true, true, false],
+  pixelRatio: [2, 1.5, 1],   // capped by the screen's own
+  particles: [1, 0.6, 0.45],  // share of Milky Way and galaxy-core particles drawn
+  bloom: [true, true, true],   // glow always on: the old 0.75 + no-bloom level looked blurry
   minFps: 40,
   sampleSeconds: 2.5,
   startLevel: matchMedia('(pointer: coarse)').matches || innerWidth < 760 ? 1 : 0,  // phones start lighter

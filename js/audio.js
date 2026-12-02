@@ -2,9 +2,9 @@
 import { text } from './ui.js';
 
 // ── Tunables ─────────────────────────────────────────────
-const SONG = 'assets/audio/song.mp3';
+const SONG = 'assets/audio/song.m4a';
 const VOLUME = 0.85;       // the song is recorded softly, so it sits fairly high
-const START_AT = 125;      // seconds: the song begins at 2:05 (and comes back there when it loops)
+const START_AT = 0;        // seconds: song.m4a is already trimmed to start at the original 2:05 (song.mp3)
 const FADE_IN_MS = 6000;   // a slow rise, like the first light
 const SWITCH_FADE_MS = 900;  // sound off / on fades instead of cutting
 // ─────────────────────────────────────────────────────────
