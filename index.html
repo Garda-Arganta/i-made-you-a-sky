@@ -141,7 +141,11 @@
     <article class="paper">
       <p class="paper-date" data-key="s7.date"></p>
       <p class="paper-body" data-key="s7.envelopeLetter"></p>
-      <p class="paper-sign" data-key="s7.envelopeSignature"></p>
+      <div class="paper-foot">
+        <p class="paper-to" data-key="name"></p>
+        <p class="paper-sign" data-key="s7.envelopeSignature"></p>
+      </div>
+      <label class="paper-check"><input type="checkbox"><span data-key="ui.readIt"></span></label>
     </article>
     <button class="paper-back" type="button" data-key="ui.backToSky"></button>
   </dialog>
@@ -156,6 +160,7 @@
   <!-- 4. Fixed controls -->
   <div id="rail" aria-hidden="true"><i class="rail-fill"></i></div>
   <button id="mute" class="meta" type="button" aria-pressed="false" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mute-label"></span></button>
+  <button id="restart" class="meta" type="button" hidden data-key="ui.restart"></button>
 
   <!-- Scene 0: Hello (also the loading screen) -->
   <div id="hello">

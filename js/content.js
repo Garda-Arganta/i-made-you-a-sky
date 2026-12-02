@@ -90,6 +90,8 @@ window.CONTENT = {
     starsCounter: "Stars",
     soundOn: "Sound on",
     soundOff: "Sound off",
+    restart: "Restart",
+    readIt: "I've read it",
     noWebgl: "This browser can't draw the 3D sky, so you're seeing a simpler one.",
     lightYears: "light-years from Earth",
     continueHint: "Open {n} stars to go on.",   // shown only if extras.continueRule asks for it
@@ -122,7 +124,7 @@ window.CONTENT_DEFAULTS = {
   // remind you of each star's theme: replace every one in `stars` above before sending.
   stars: [
     // 1. Alnasl
-    { fact: "Its name means “the point”: the tip of the archer's arrow, aimed at Antares, the heart of the Scorpion. If only my arrow could find her, too.",
+    { fact: "Its name means “the point”: the tip of the archer's arrow, aimed at Antares, the heart of the Scorpion.",
       message: "(Write this star's message in content.js. Theme: her ambition and goals.)" },
     // 2. Kaus Media
     { fact: "“The middle of the bow.” A deep orange giant, and the farthest of the eight. The light you see left it about 350 years ago.In this star lives a guided gaze, its iris shaped to see what others miss.",
@@ -143,7 +145,7 @@ window.CONTENT_DEFAULTS = {
     { fact: "Not one star but two, circling each other, never apart.",
       message: "(Write this star's message in content.js. Theme: something I love about being around her.)" },
     // 8. Kaus Australis (Epsilon)
-    { fact: "The brightest star in Sagittarius. It spins so fast it's flattened, and a small companion stays close, inside its disk of gas.",
+    { fact: "The brightest star in Sagittarius. It spins so fast it's flattened, and a small companion stays close, inside its disk of gas. i knew, it's your favorite",
       message: "(Write this star's message in content.js. Theme: the most important message.)" }
   ],
   hiddenStar: { message: "This one isn't on any map. It's the one I keep looking for." },

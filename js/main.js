@@ -194,7 +194,12 @@ document.getElementById('envelope').addEventListener('click', (e) => {
   s7el.classList.add('read');
   e.currentTarget.classList.add('read');
   letterEl.showModal();
+  document.getElementById('restart').hidden = false;  // once she's read the letter, she can watch it all again
   chime(4);
+});
+document.getElementById('restart').addEventListener('click', () => location.reload());  // reload always starts from the top
+letterEl.querySelector('.paper-check input').addEventListener('change', (e) => {
+  if (e.target.checked) document.getElementById('envelope').classList.add('opened');  // stays open even if she unticks
 });
 letterEl.querySelector('.paper-back').addEventListener('click', () => letterEl.close());
 letterEl.addEventListener('click', (e) => { if (e.target === letterEl) letterEl.close(); });  // tap outside the paper
