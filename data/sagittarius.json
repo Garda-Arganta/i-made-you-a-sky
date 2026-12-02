@@ -1,0 +1,15 @@
+{
+  "_note": "The 8 Teapot stars in tour order. 3D positions come from data/stars.bin (HYG, matched by HIP number). radius is a visual size in units of 'scale' parsecs (real stars would be invisibly small). orbit = camera orbit radius in star radii; orbitDeg = how far the camera circles; weight = share of the tour's scroll.",
+  "scale": 0.012,
+  "stars": [
+    { "id": 1, "key": "alnasl",       "hip": 88635, "ra": 271.45, "dec": -30.42, "mag": 2.98, "ly": 97,  "type": "orange giant",       "color": "#FFB06A", "radius": 1.0,  "granulation": 0.9, "orbit": 14, "orbitDeg": 180, "weight": 1 },
+    { "id": 2, "key": "kausMedia",    "hip": 89931, "ra": 275.25, "dec": -29.83, "mag": 2.72, "ly": 350, "type": "orange giant",       "color": "#FF9448", "radius": 1.5,  "granulation": 1.0, "orbit": 12, "orbitDeg": 180, "weight": 1 },
+    { "id": 3, "key": "kausBorealis", "hip": 90496, "ra": 276.99, "dec": -25.42, "mag": 2.82, "ly": 78,  "type": "orange giant",       "color": "#FFC27A", "radius": 1.1,  "granulation": 0.8, "orbit": 14, "orbitDeg": 180, "weight": 1 },
+    { "id": 4, "key": "phi",          "hip": 92041, "ra": 281.41, "dec": -26.99, "mag": 3.17, "ly": 240, "type": "blue-white giant",   "color": "#C6DCFF", "radius": 0.75, "granulation": 0.25, "orbit": 15, "orbitDeg": 180, "weight": 1 },
+    { "id": 5, "key": "nunki",        "hip": 92855, "ra": 283.82, "dec": -26.30, "mag": 2.05, "ly": 230, "type": "hot blue-white star", "color": "#A8C8FF", "radius": 0.85, "granulation": 0.2, "orbit": 15, "orbitDeg": 180, "weight": 1 },
+    { "id": 6, "key": "tau",          "hip": 93864, "ra": 286.74, "dec": -27.67, "mag": 3.32, "ly": 120, "type": "orange giant",       "color": "#FFB870", "radius": 1.1,  "granulation": 0.85, "orbit": 14, "orbitDeg": 180, "weight": 1 },
+    { "id": 7, "key": "ascella",      "hip": 93506, "ra": 285.65, "dec": -29.88, "mag": 2.60, "ly": 88,  "type": "binary, two white stars", "color": "#EEF3FF", "radius": 0.55, "granulation": 0.2, "orbit": 18, "orbitDeg": 180, "weight": 1 },
+    { "id": 8, "key": "epsilon",      "hip": 90185, "ra": 276.04, "dec": -34.38, "mag": 1.79, "ly": 143, "type": "blue-white giant",   "color": "#CFE3FF", "radius": 1.2,  "granulation": 0.25, "orbit": 20, "orbitDeg": 270, "weight": 1.6 }
+  ],
+  "lines": [[1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 1], [2, 4], [4, 7], [2, 8]]
+}

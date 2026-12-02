@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I made you a sky</title>
+  <meta name="theme-color" content="#050B1E">
+  <!-- Link preview (WhatsApp reads these from the HTML, not from content.js).
+       After deploying, change og:image to the full address, e.g. https://your-site.netlify.app/assets/images/og/preview.jpg -->
+  <meta name="description" content="A sky, made for you.">
+  <meta property="og:title" content="I made you a sky">
+  <meta property="og:description" content="A sky, made for you.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs"
+    }
+  }
+  </script>
+  <script src="js/content.js"></script>
+  <script src="js/gate.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="locked">
+  <!-- 1. WebGL canvas: the whole 3D universe -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <!-- 2D effects over the sky: "Happy Birthday" in stars, meteors -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- 2. UI layer: scene text, counters. Every [data-key] is filled from content.js.
+          data-scene / data-from / data-to = when it shows (scene progress 0–1). -->
+  <div id="ui">
+    <section id="s1" class="beat apod-scene" data-scene="s1" data-from="0" data-to="0.82">
+      <p class="s1-text" data-key="s1.text" data-write="0.2" data-write-by="word"></p>
+      <figure class="apod">
+        <button class="apod-card" type="button" aria-pressed="false">
+          <span class="apod-inner">
+            <span class="face front"><img data-src-key="apodBirth.image" data-alt-key="apodBirth.title" alt=""></span>
+            <span class="face back"><span data-key="s1.caption"></span></span>
+          </span>
+        </button>
+        <figcaption>
+          <span class="apod-title" data-key="apodBirth.title"></span>
+          <span class="meta" data-key="ui.apodDate"></span>
+          <span class="meta" data-key="apodBirth.credit"></span>
+          <span class="meta hint" data-key="ui.flipHint"></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <p class="line beat" data-scene="s2a" data-from="0.35" data-to="1" data-key="s2.text1" data-write="0.1" data-write-by="word"></p>
+    <p class="line beat" data-scene="s2b" data-from="0.3" data-to="0.68" data-key="s2.text2" data-write="0.1" data-write-by="word"></p>
+    <p class="line beat" data-scene="s2b" data-from="0.72" data-to="1" data-key="s2.text3" data-write="0.1" data-write-by="word"></p>
+
+    <!-- Scene 3A tour cards are added by ui.js (buildTour); this line joins the card to its star -->
+    <svg id="tour-link" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/><circle r="3"/></svg>
+    <p class="line beat" data-scene="s3b" data-from="0.6" data-to="1" data-key="s3.zoomLine" data-write="0.1" data-write-by="word"></p>
+
+    <!-- Scene 3C: she chooses. Star buttons are placed by picking.js -->
+    <div id="picks" class="picks"></div>
+    <p id="opened-count" class="meta beat" data-scene="s3c" data-from="0" data-to="1"></p>
+
+    <!-- Scene 4: memory planets -->
+    <div id="planet-picks" class="picks"></div>
+
+    <!-- Scene 5: the heart of the galaxy -->
+    <div id="sgr-picks" class="picks"></div>
+    <p class="line beat" data-scene="s5" data-from="0.5" data-to="0.8" data-key="s5.text" data-write="0.1" data-write-by="word"></p>
+
+    <!-- Scene 6: the sky today. ui.js shows either the locked card or today's APOD -->
+    <section id="s6" class="beat apod-scene" data-scene="s6" data-from="0.08" data-to="0.5">
+      <p class="s1-text today-text" data-key="s6.text" data-write="0.2" data-write-by="word"></p>
+      <figure class="apod">
+        <button class="apod-card" type="button" aria-pressed="false">
+          <span class="apod-inner">
+            <span class="face front"><img class="today-img" alt=""></span>
+            <span class="face back img"><img data-src-key="apodBirth.image" data-alt-key="apodBirth.title" alt=""></span>
+          </span>
+        </button>
+        <figcaption>
+          <span class="apod-title" data-key="apodToday.title"></span>
+          <span class="meta" data-key="ui.apodTodayDate"></span>
+          <span class="meta" data-key="apodToday.credit"></span>
+          <span class="meta hint" data-key="ui.flipThenNow"></span>
+        </figcaption>
+      </figure>
+      <div class="locked-card">
+        <p class="locked-text" data-key="s6.lockedText"></p>
+        <p class="countdown" aria-live="off"></p>
+      </div>
+    </section>
+    <!-- Her name first, then (after more scrolling) Happy Birthday and the congratulation, written like "Hello!" -->
+    <div id="birthday">
+      <p class="bday-part bday-name" data-key="s6.nameLine" data-write="0.6"></p>
+      <h2 class="bday-part bday-title" data-key="ui.happyBirthday" data-write="0.3"></h2>
+      <p class="bday-part bday-congrats" data-key="s6.birthdayLine" data-write="3" data-write-by="word"></p>
+    </div>
+
+    <!-- Scene 7: the letter, then the wish -->
+    <section id="s7" class="beat" data-scene="s7" data-from="0.04" data-to="9">
+      <div class="years" aria-hidden="true"></div>
+      <div class="s7-col">
+        <article class="letter">
+          <p class="letter-body" data-key="s7.letter"></p>
+          <p class="signature" data-key="s7.signature"></p>
+        </article>
+        <div class="wish-slot">
+          <button id="wish" class="beat" type="button" data-scene="s7" data-from="0.3" data-to="9" data-key="ui.makeWish"></button>
+          <p class="after-wish" data-key="s7.afterWish"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 8: the Rosette Nebula blooms; at the very end, your words and "Send a star back" -->
+    <p class="line beat" data-scene="s8" data-from="0.28" data-to="0.6" data-key="s8.text" data-write="0.1" data-write-by="word"></p>
+    <div class="s8-end beat" data-scene="s8" data-from="0.64" data-to="9">
+      <p class="s8-message" data-key="s8.message"></p>
+      <a class="send-star" target="_blank" rel="noopener" data-key="ui.sendStarBack"></a>
+    </div>
+
+    <p id="star-count" class="meta beat" data-scene="s2b" data-from="0" data-to="1" aria-live="off"></p>
+  </div>
+
+  <!-- 3. Cards: a star's message, a memory -->
+  <!-- After the wish: an envelope in the bottom-left corner; it opens this letter -->
+  <button id="envelope" type="button" aria-label="Open your letter"></button>
+  <dialog id="letter" aria-label="Your letter" data-lenis-prevent>
+    <article class="paper">
+      <p class="paper-date" data-key="s7.date"></p>
+      <p class="paper-body" data-key="s7.envelopeLetter"></p>
+      <p class="paper-sign" data-key="s7.envelopeSignature"></p>
+    </article>
+    <button class="paper-back" type="button" data-key="ui.backToSky"></button>
+  </dialog>
+
+  <dialog id="card" aria-labelledby="card-title" data-lenis-prevent>  <!-- data-lenis-prevent: the wheel scrolls the card, not the page -->
+    <img class="card-photo" alt="" hidden>
+    <h2 id="card-title" class="card-title"></h2>
+    <p class="card-body"></p>
+    <form method="dialog"><button class="card-close" data-key="ui.close"></button></form>
+  </dialog>
+
+  <!-- 4. Fixed controls -->
+  <div id="rail" aria-hidden="true"><i class="rail-fill"></i></div>
+  <button id="mute" class="meta" type="button" aria-pressed="false" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mute-label"></span></button>
+
+  <!-- Scene 0: Hello (also the loading screen) -->
+  <div id="hello">
+    <div class="breath" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hello-text">
+      <h1 data-write="2">Hello!</h1>
+      <p data-key="s0.line" data-write="3.4" data-write-by="word"></p>
+    </div>
+    <button id="open" type="button" disabled>
+      <span class="dot" aria-hidden="true"></span>
+      <span class="label" data-key="ui.loading"></span>
+    </button>
+  </div>
+
+  <!-- The code lock (js/gate.js): shown before anything else -->
+  <form id="gate" onsubmit="return false">
+    <p class="gate-title"></p>
+    <div class="gate-boxes">
+      <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1 of 6">
+      <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 2 of 6">
+      <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 3 of 6">
+      <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 4 of 6">
+      <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 5 of 6">
+      <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 6 of 6">
+    </div>
+    <p class="gate-hint meta"></p>
+  </form>
+
+  <!-- Always in the bottom-right corner: what she can do right now (text: guide in content.js) -->
+  <p id="guide" class="meta" aria-live="polite"></p>
+
+  <!-- Scroll track: scroll.js fills this with one tall section per scene -->
+  <main id="track"></main>
+</body>
+</html>

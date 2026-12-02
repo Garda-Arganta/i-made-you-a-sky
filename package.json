@@ -1,0 +1,7 @@
+{
+  "name": "i-made-you-a-sky",
+  "private": true,
+  "scripts": {
+    "dev": "python3 serve.py"
+  }
+}
