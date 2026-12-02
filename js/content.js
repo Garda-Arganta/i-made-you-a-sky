@@ -48,7 +48,7 @@ window.CONTENT = {
     credit: "Cassini Imaging Team, SSI, JPL, ESA, NASA",
     date: "2004-12-02"
   },
-  apodToday: { image: "", title: "", credit: "", caption: "" },  // FILL IN AFTER ~12:00 WIB, 2 DECEMBER
+  apodToday: { image: "assets/images/apod/2026-12-02.jpg", title: "The Curious Case of Abell 35", credit: "Aldo Zanetti", caption: "" },
   unlockAt: "2026-12-02T12:00:00+07:00",
 
   s6: { lockedText: "", text: "", birthdayLine: "" },
