@@ -83,7 +83,7 @@ window.CONTENT = {
 
   // Small interface words (buttons, counters, credits). Change freely.
   ui: {
-    open: "Open,salma...read bottom right",
+    open: "Open, Salma... read bottom right",
     loading: "The sky is loading",
     flipHint: "Tap the picture to turn it over",
     apodDate: "Astronomy Picture of the Day, 2 December 2004",
